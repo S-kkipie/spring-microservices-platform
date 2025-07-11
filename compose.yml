@@ -1,0 +1,6 @@
+services:
+  service-registry:
+    image: gestoria-service-registry:latest
+    container_name: service-registry
+    ports:
+      - "8761:8761"
