@@ -19,6 +19,7 @@ public class JwtAuthFilter implements GlobalFilter, Ordered {
     @Value("${jwt.secret}")
     private  String SECRET_KEY;
 
+    //TODO Manage the token expiration and other claims, org-code by token, not by header
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, org.springframework.cloud.gateway.filter.GatewayFilterChain chain) {
         String authHeader = exchange.getRequest().getHeaders().getFirst(HttpHeaders.AUTHORIZATION);
@@ -46,9 +47,11 @@ public class JwtAuthFilter implements GlobalFilter, Ordered {
 
                 exchange = exchange.mutate().request(modifiedRequest).build();
             } catch (SignatureException e) {
+                log.error("Invalid JWT signature");
                 exchange.getResponse().setStatusCode(org.springframework.http.HttpStatus.UNAUTHORIZED);
                 return exchange.getResponse().setComplete();
             } catch (Exception e) {
+                log.error("Invalid JWT token");
                 exchange.getResponse().setStatusCode(org.springframework.http.HttpStatus.BAD_REQUEST);
                 return exchange.getResponse().setComplete();
             }

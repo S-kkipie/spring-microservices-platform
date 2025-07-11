@@ -27,6 +27,17 @@ public class GatewayConfig {
                         .filters(f -> f.stripPrefix(1).filter((exchange, chain) -> chain.filter(exchange)))
                         .uri("lb://INVENTORY-SERVICE")
                 )
+                .route("lead-service", r -> r
+                        .path("/lead/**")
+                        .filters(f -> f.stripPrefix(1).filter((exchange, chain) -> chain.filter(exchange)))
+                        .uri("lb://LEAD-SERVICE")
+                )
+                .route("aiservice", r -> r
+                        .path("/ai/**")
+                        .filters(f -> f.stripPrefix(1).filter((exchange, chain) -> chain.filter(exchange)))
+                        .uri("lb://AI-SERVICE")
+                )
+
                 .build();
     }
 }
